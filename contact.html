@@ -28,6 +28,7 @@
   <meta name="twitter:title" content="Contact Us | Mission-Driven Momentum">
   <meta name="twitter:description" content="Connect with Pat and Will Scanland for strategic consulting and podcast inquiries.">
   <meta name="twitter:image" content="https://missiondrivenpod.com/assets/images/missiondriven.png">
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
   <header>
@@ -70,9 +71,10 @@
           <span>Contact<br>Mission-Driven Momentum</span>
           <div class="triangle"></div>
       <div class="contact-body">
-        <form action="https://formspree.io/f/mzzrwpeg" method="POST">
+        <form action="/api/contact" method="POST">
+          <input type="hidden" name="form" value="contact">
+          <div style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="company_website" tabindex="-1" autocomplete="off"></div>
           <input type="hidden" name="Note" value="Message from MDM contact page">
-          <input type="hidden" name="_next" value="thanks.html">
           
           <div class="form-row">
             <input type="text" name="Name" placeholder="Your Name" required>
@@ -83,6 +85,7 @@
           
           <textarea name="Message" placeholder="Your message... (Tell us about your organization, your challenge, or what's on your mind)" required></textarea>
           
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGTKFOgDaq7YBzuh"></div>
           <button type="submit">Send Message</button>
         </form>
       </div>
